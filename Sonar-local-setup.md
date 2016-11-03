@@ -1,7 +1,16 @@
-http://www.sonarqube.org/downloads/
+When you type `mvn sonar:sonar` in your terminal it will complain with something similar to `No server was found on http://localhost:9000`. This may be contrary to your expectations it to be a simple reporting plugin such as PMD or JaCoCo.
 
-http://docs.sonarqube.org/display/SONAR/Installing+the+Server
+Sonar is different. Strictly speaking it's not a reporting plugin, though it looks like if it was. It does not make an entry in your target/site directory, but will send information to the server and store it there. While this requires some setup it also gives an opportunity to see the history of code quality and is a viable approach inside enterprises.
 
-http://www.postgresqltutorial.com/install-postgresql/
+In order to setup sonar server you need two things:
+ - SonarQube - the server itself
+ - Database to store data
 
-pgAdmin
+As for database I chose [PostgreSQL](http://www.postgresqltutorial.com/install-postgresql/)
+
+Most of the tutorials assume you're using Linux. Since I'm on Windows, I use the pgAdmin for administration, it's installed along with the PostgreSQL. Creating user and db in the pgAdmin is very simple.
+Next install [SonarQube](http://www.sonarqube.org/downloads/) and [configure](http://docs.sonarqube.org/display/SONAR/Installing+the+Server) it to use the available PostgreSQL DB.
+
+Start Postgres (by running bin/postgres.exe on Windows) and after that startup the sonarqube server.
+
+Now run the command `mvn sonar:sonar`. After that open the http://localhost:9000 (the default sonarqube location) and observe the results.
