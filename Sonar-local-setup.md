@@ -11,6 +11,6 @@ As for database I chose [PostgreSQL](http://www.postgresqltutorial.com/install-p
 Most of the tutorials assume you're using Linux. Since I'm on Windows, I use the pgAdmin for administration, it's installed along with the PostgreSQL. Creating user and db in the pgAdmin is very simple.
 Next install [SonarQube](http://www.sonarqube.org/downloads/) and [configure](http://docs.sonarqube.org/display/SONAR/Installing+the+Server) it to use the available PostgreSQL DB.
 
-Start Postgres (by running bin/postgres.exe on Windows) and after that startup the sonarqube server.
+Start Postgres (by running `./postgres.exe -D ../data/` from the %PostgreSQL%\bin on Windows) and after that startup the sonarqube server (StartSonar.bat from windows-x86-xx on windows).
 
 Now run the command `mvn sonar:sonar`. After that open the http://localhost:9000 (the default sonarqube location) and observe the results.
