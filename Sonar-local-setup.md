@@ -1,6 +1,6 @@
 When you type `mvn sonar:sonar` in your terminal it will complain with something similar to `No server was found on http://localhost:9000`. This may be contrary to your expectations it to be a simple reporting plugin such as PMD or JaCoCo.
 
-Sonar is different. Strictly speaking it's not a reporting plugin, though it looks like if it was. It does not make an entry in your target/site directory, but will send information to the server and store it there. While this requires some setup it also gives an opportunity to see the history of code quality and is a viable approach inside enterprises.
+Sonar is different. Strictly speaking it's not a reporting plugin, though it looks like if it was. It does not make an entry in your target/site directory, but will send information to the server and store it there. While this requires some setup it also gives an opportunity to see the history of code quality and is a viable approach inside enterprises. Sonar will also not do everything by itself. For example it will search for JaCoCo reports for its own codecoverage visualization.
 
 In order to setup sonar server you need two things:
  - SonarQube - the server itself
